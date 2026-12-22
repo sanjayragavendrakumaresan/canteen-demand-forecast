@@ -6,4 +6,4 @@ How much of each item should a college canteen prepare tomorrow?
 assumed patterns. They say nothing about any real canteen.
 
 ## Next step
-Define the menu and prices.
+Build the academic calendar.
