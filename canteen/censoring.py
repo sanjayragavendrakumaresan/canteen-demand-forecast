@@ -1,5 +1,5 @@
 """On sold-out days sales are only a lower bound on demand, so scale them up."""
-UPLIFT = 1.15  # assumption; see the sensitivity table in the results
+UPLIFT = 1.3  # chosen on Nov 2025 to Jan 2026, see canteen/validate.py
 
 
 def correct_sellouts(df, uplift=UPLIFT):

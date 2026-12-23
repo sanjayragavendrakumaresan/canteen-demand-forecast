@@ -16,8 +16,11 @@ def make_model(quantile=0.5):
 
 
 def fit(train, quantile=0.5):
-    return make_model(quantile).fit(train[CATEGORICAL + NUMERIC], train.sold_qty)
+    # target is sales relative to the recent average, so calendar effects scale with level
+    target = train.sold_qty / train.mean_6.clip(lower=1)
+    return make_model(quantile).fit(train[CATEGORICAL + NUMERIC], target)
 
 
 def predict(model, rows):
-    return model.predict(rows[CATEGORICAL + NUMERIC]).clip(0)
+    relative = model.predict(rows[CATEGORICAL + NUMERIC])
+    return (relative * rows.mean_6.clip(lower=1).to_numpy()).clip(0)

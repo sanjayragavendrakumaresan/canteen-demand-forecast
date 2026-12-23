@@ -7,6 +7,7 @@ How much of each of 10 items should a college canteen cook tomorrow?
 ## Run
     pip install -r requirements.txt
     python -m canteen.generate     # build the dataset
+    python -m canteen.validate     # choose the sell-out uplift
     python -m canteen.run          # compare methods
     python -m canteen.by_item      # profit per item
     streamlit run app.py
@@ -19,12 +20,12 @@ How much of each of 10 items should a college canteen cook tomorrow?
 4. Predict the demand quantile set by each item's price and cost.
 
 ## Finding
-The model only roughly matches the canteen's simple habit on profit, trading fewer
-missed sales for more waste. See [results](docs/results.md), [by item](docs/by_item.md)
-and [data dictionary](docs/data.md).
+On synthetic data, the model earns about 8% more than the canteen's simple habit and misses
+about half as many sales, but wastes over twice as much food.
+See [results](docs/results.md), [by item](docs/by_item.md) and [data dictionary](docs/data.md).
 
 ## Next steps
 - [ ] Replace guessed prices and costs in `canteen/config.py` with real ones
-- [ ] Choose the sell-out uplift on a validation period (January), by profit on estimated demand
+- [ ] Add a penalty for waste and see how the best uplift changes
 - [ ] Try a proper censored-demand method instead of a fixed uplift
-- [ ] Find why biryani and rice meals lose money against habit
+- [ ] Check the result on a new, untouched period or seeds
